@@ -301,7 +301,7 @@ table.notice-table tr.total-row td{font-weight:900;background:#FFF6E0;}
           <div><label class="field-label">اسم مديرة المدرسة</label><input id="setPrincipal" type="text"></div>
           <div><label class="field-label">رمز دخول المعلمة</label><input id="setPasscode" type="text"></div>
         </div>
-        <div style="margin-top:10px;"><label class="field-label">ملاحظة المعلم الافتراضية على الإشعار</label><textarea id="setNote"></textarea></div>
+        <div style="margin-top:10px;"><label class="field-label">ملاحظة المعلمة (لم تعد مستخدمة — تُكتب الملاحظة في التقرير تلقائيًا حسب مستوى الطالبة)</label><textarea id="setNote"></textarea></div>
         <button class="btn btn-teal btn-sm" style="margin-top:10px;" onclick="saveSettings()">💾 حفظ الإعدادات</button>
       </details>
     </div>
@@ -924,6 +924,11 @@ function exportBackupJSON(){
 }
 
 let ALL_SUBS = {};
+function levelNote(p){
+  if(p>=90) return "نفخر بما حققته ابنتكم من تميّز في واجبات المهارات الرقمية، فقد أظهرت فهمًا عميقًا والتزامًا رائعًا يستحق الإشادة. نشكر لكم دعمكم لها، ونتطلع إلى أن تواصل تألقها وتكون قدوة لزميلاتها. بارك الله فيها وزادها علمًا ونجاحًا.";
+  if(p>=65) return "نسعد بما تبذله ابنتكم من جهد واضح في واجبات المهارات الرقمية، وأداؤها يبشّر بالخير. بقليل من المراجعة للدروس الموضحة في التقرير ستصل بإذن الله إلى التميّز الذي نثق أنها قادرة عليه. نشكر متابعتكم الكريمة، ونتمنى لها دوام التقدم.";
+  return "نثق بقدرات ابنتكم وبأنها تستطيع تحقيق مستوى أفضل في واجبات المهارات الرقمية. ونأمل بتعاونكم معنا تشجيعها على إكمال الواجبات المتبقية ومراجعة الدروس الموضحة في التقرير، وأبواب الدعم مفتوحة لها دائمًا متى احتاجت. كل خطوة تتقدمها محل تقديرنا، ونتطلع إلى رؤية تحسّنها قريبًا بإذن الله.";
+}
 function levelOf(p){
   if(p>=90) return "ممتاز";
   if(p>=80) return "جيد جدًا";
@@ -1100,7 +1105,7 @@ function openNotice(){
       ${tableRows}
     </table>
     ${summaryHtml}
-    <div class="notice-notes"><b>ملاحظات المعلمة:</b><br>${(SETTINGS.note||"").replace(/\n/g,"<br>")}</div>
+    <div class="notice-notes"><b>ملاحظات المعلمة:</b><br>${levelNote(overallPct)}</div>
     <div class="sign-row">
       <div><div class="role">معلمة المادة</div>${SETTINGS.teacher}</div>
       <div><div class="role">مديرة المدرسة</div>${SETTINGS.principal}</div>
