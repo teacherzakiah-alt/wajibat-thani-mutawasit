@@ -829,7 +829,7 @@ async function showTeacher(){
   TEACHER_PASSCODE = SETTINGS.passcode || "2026";
 }
 async function checkTeacherPass(){
-  const val = document.getElementById("teacherPass").value;
+  const val = document.getElementById("teacherPass").value.trim().replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6F0));
   if(sheetReady){
     try{ await sheetCall({action:"login", pass:val}); }
     catch(e){ alert(e.message==="wrong_pass" ? "الرمز غير صحيح" : ("تعذّر الاتصال: "+e.message)); return; }
